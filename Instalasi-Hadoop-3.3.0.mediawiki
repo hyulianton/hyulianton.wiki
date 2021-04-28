@@ -1,0 +1,217 @@
+Cara instalasi Hadoop 3.3.0 pada Ubuntu 20.04
+
+== Langkah 1: Instalasi java ==
+
+ $ sudo apt install openjdk-8-jdk
+
+Tes instalasi dengan cara
+
+ $ java -version; javac -version
+
+== Langkah 2: Instalasi server ssh ==
+
+ $ sudo apt install openssh-server
+
+== Langkah 3: Membuat user hadoop ==
+
+ $ sudo useradd hdoop
+
+== Langkah 4: Membuat kunci passwordless ssh ==
+
+Pertama pindah user dahulu ke hdoop
+
+ $ su - hdoop
+
+Kemudian membuat pasangan kunci privat dan publik
+
+ $ ssh-keygen -t rsa -P '' -f ~/.ssh/id_rsa
+
+Kemudian kita tambahkan kunci publik id_rsa_pub ke authorized_keys dan atur permision yang sesuai
+
+ $ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+ $ chmod 0600 ~/.ssh/authorized_keys
+
+Kemudian kita uji konek ssh tanpa password
+
+ $ ssh localhost
+
+== Langkah 5: Instalasi Hadoop ==
+
+Pertama kita download Hadoop versi 3.3.0
+
+ $ wget https://downloads.apache.org/hadoop/common/hadoop-3.3.0/hadoop-3.3.0.tar.gz
+
+Kemudian kita ekstrak
+
+ $ tar -xvzf hadoop-3.3.0.tar.gz
+
+Berikutnya kita ubah nama direktori hasil ekstrak menjadi hadoop
+
+ $ mv hadoop-3.3.0 hadoop
+
+Kemudian kita perlu mengubah variabel environment java pada sistem dengan mengedit file '''.bashrc'''
+
+ $ nano ~/.bashrc 
+
+Tambahkan baris berikut:
+<pre>
+export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64/
+export HADOOP_HOME=/home/hdoop/hadoop
+export HADOOP_INSTALL=$HADOOP_HOME
+export HADOOP_MAPRED_HOME=$HADOOP_HOME
+export HADOOP_COMMON_HOME=$HADOOP_HOME
+export HADOOP_HDFS_HOME=$HADOOP_HOME
+export HADOOP_YARN_HOME=$HADOOP_HOME
+export HADOOP_COMMON_LIB_NATIVE_DIR=$HADOOP_HOME/lib/native
+export PATH=$PATH:$HADOOP_HOME/sbin:$HADOOP_HOME/bin
+export HADOOP_OPTS="-Djava.library.path=$HADOOP_HOME/lib/native"
+</pre>
+
+Simpan dan tutup file kemudian aktifkan dengan perintah berikut:
+
+ $ source ~/.bashrc
+
+Berikutnya buka file environment hadoop
+
+ $ nano $HADOOP_HOME/etc/hadoop/hadoop-env.sh
+
+Cari dan update variabel JAVA_HOME dan sesuaikan dengan instalasi Java sebelumnya
+
+ export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64/
+
+Simpan dan tutup file tersebut.
+
+== Langkah 6: Mengkonfigurasi Hadoop ==
+
+Pertama kita buat direktori namenode dan datanode di dalam direktori home hdoop.
+Kita jalankan kedua perintah berikut:
+
+ $ mkdir -p ~/hadoopdata/hdfs/namenode 
+ $ mkdir -p ~/hadoopdata/hdfs/datanode
+
+Berikutnya edit file '''core-site.xml''' dan sesuaikan nama hostname sistem.
+
+ $ nano $HADOOP_HOME/etc/hadoop/core-site.xml
+
+Ubah nama berikut sesuai hostname sistem
+
+<pre>
+<configuration>
+        <property>
+                <name>fs.defaultFS</name>
+                <value>hdfs://ubuntu:9000</value>
+        </property>
+</configuration>
+</pre>
+
+Simpan dan tutup file tersebut. Kemudian edit file '''hdfs-site.xml'''.
+
+ $ nano $HADOOP_HOME/etc/hadoop/hdfs-site.xml
+
+Ubah direktori namenode dan datanode seperti berikut ini
+
+<pre>
+<configuration>
+ 
+        <property>
+                <name>dfs.replication</name>
+                <value>1</value>
+        </property>
+ 
+        <property>
+                <name>dfs.name.dir</name>
+                <value>file:///home/hdoop/hadoopdata/hdfs/namenode</value>
+        </property>
+ 
+        <property>
+                <name>dfs.data.dir</name>
+                <value>file:///home/hdoop/hadoopdata/hdfs/datanode</value>
+        </property>
+</configuration>
+</pre>
+
+Simpan dan tutup file. Kemudian edit file '''mapred-site.xml'''.
+
+ $ nano $HADOOP_HOME/etc/hadoop/mapred-site.xml
+
+Buat perubahan seperti berikut ini:
+
+<pre>
+<configuration>
+        <property>
+                <name>mapreduce.framework.name</name>
+                <value>yarn</value>
+        </property>
+</configuration>
+</pre>
+
+Simpan dan tutup file. Kemudian edit file '''yarn-site.xml'''.
+
+ $ nano $HADOOP_HOME/etc/hadoop/yarn-site.xml
+
+Buat perubahan seperti berikut ini:
+
+<pre>
+<configuration>
+        <property>
+                <name>yarn.nodemanager.aux-services</name>
+                <value>mapreduce_shuffle</value>
+        </property>
+</configuration>
+</pre>
+
+Simpan dan tutup file.
+
+== Langkah 7: Menjalankan cluster Hadoop ==
+
+Sebelum menjalankan cluster Hadoop kita perlu memformat namenode. Jalankan perintah berikut untuk memformat namenode.
+
+ $ hdfs namenode -format
+
+Kemudian jalankan perintah berikut untuk memulai cluster Hadoop
+
+ $ start-dfs.sh 
+
+Berikutnya kita jalankan service Yarn
+
+ $ start-yarn.sh
+
+Kemudian kita cek status semua service Hadoop dengan perintah jps
+
+ $ jps
+
+== Langkah 8: Mengakses Hadoop Namenode dan Resource Manager dari web ==
+
+Untuk mengakses Namenode, buka browser dan kunjungi URL http://alamat-ip-server:9870
+
+Untuk mengakses Resource Manager kunjungi URL http://alamat-ip-server:8088
+
+== Langkah 9: Menguji Cluster Hadoop ==
+
+Mari kita membuat beberapa direktori dalam filesystem Hdfs dengan perintah berikut:
+
+ $ hdfs dfs -mkdir /test1
+ $ hdfs dfs -mkdir /logs
+
+Untuk melihat hasilnya kita gunakan perintah:
+
+ $ hdfs dfs -ls /
+
+Kita bisa juga menaruh file ke filesystem Hadoop, contoh:
+
+ $ hdfs dfs -put /var/log/alternatives.log /logs/ 
+
+Kita juga bisa melihat file dan direktori dalam antarmuka web Hadoop Namenode.
+
+Pergi ke antarmuka web Namenode, klik pada Utilities => Browse the file system. Anda akan bisa melihat direktori yang telah anda buat sebelumnya.
+
+== Langkah 10: Menghentikan CLuster Hadoop ==
+
+Untuk menghentikan service Namenode gunakan perintah berikut sebagai user hdoop:
+
+ $ stop-dfs.sh
+
+Untuk menghentikan service Resource Manager gunakan perintah berikut sebagai user hdoop:
+
+ $ stop-yarn.sh
+
