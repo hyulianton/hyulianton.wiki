@@ -1,5 +1,3 @@
-Welcome to the hyulianton wiki!
-
 Daftar wiki:
 
 [[Instalasi Hadoop 3.3.0]]
