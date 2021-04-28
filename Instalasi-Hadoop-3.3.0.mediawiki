@@ -37,6 +37,8 @@ Kemudian kita uji konek ssh tanpa password
 
 == Langkah 5: Instalasi Hadoop ==
 
+Perintah-perintah berikut dijalankan dengan menggunakan user hdoop.
+
 Pertama kita download Hadoop versi 3.3.0
 
  $ wget https://downloads.apache.org/hadoop/common/hadoop-3.3.0/hadoop-3.3.0.tar.gz
@@ -205,7 +207,7 @@ Kita juga bisa melihat file dan direktori dalam antarmuka web Hadoop Namenode.
 
 Pergi ke antarmuka web Namenode, klik pada Utilities => Browse the file system. Anda akan bisa melihat direktori yang telah anda buat sebelumnya.
 
-== Langkah 10: Menghentikan CLuster Hadoop ==
+== Langkah 10: Menghentikan Cluster Hadoop ==
 
 Untuk menghentikan service Namenode gunakan perintah berikut sebagai user hdoop:
 
