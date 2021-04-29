@@ -1,4 +1,4 @@
-Cara instalasi Hadoop 3.3.0 pada Ubuntu 20.04
+Cara instalasi Hadoop 3.3.0 pada Ubuntu 20.04. Lihat juga [https://www.youtube.com/watch?v=auompUG2S4w video instalasi].
 
 == Langkah 1: Instalasi java ==
 
