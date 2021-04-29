@@ -16,6 +16,15 @@ Tes instalasi dengan cara
 
  $ sudo useradd hdoop
 
+Mengubah password hdoop
+
+ $ sudo passwd hdoop
+
+Isikan password sesuka anda, kemudian buat home direktori
+
+ $ sudo mkdir /home/hdoop
+ $ chown hdoop /home/hdoop
+
 == Langkah 4: Membuat kunci passwordless ssh ==
 
 Pertama pindah user dahulu ke hdoop
