@@ -210,7 +210,7 @@ Untuk melihat hasilnya kita gunakan perintah:
 
 Kita bisa juga menaruh file ke filesystem Hadoop, contoh:
 
- $ hdfs dfs -put hadoop-3.3.0.tar.gz /logs/ 
+ $ hdfs dfs -put hadoop-3.3.0.tar.gz /
 
 Kita juga bisa melihat file dan direktori dalam antarmuka web Hadoop Namenode.
 
