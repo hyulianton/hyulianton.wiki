@@ -1,5 +1,5 @@
 Daftar wiki:
 
 * [[Instalasi Docker]]
-* [[Membuat image Docker "Hello World"]]
+* [[Membuat container Docker "Hello World"]]
 * [[Instalasi Hadoop 3.3.0]]
