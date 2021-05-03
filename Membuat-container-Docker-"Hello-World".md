@@ -24,7 +24,7 @@ COPY hello.py ./hello.py
 CMD python hello.py
 ```
 
-Langkah 4: Buat image
+## Langkah 4: Buat image
 ```
 docker build -t helloworld:v1 .
 ```
