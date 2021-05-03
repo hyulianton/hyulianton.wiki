@@ -29,7 +29,7 @@ CMD python hello.py
 docker build -t helloworld:v1 .
 ```
 
-Langkah 5: Jalankan container
+## Langkah 5: Jalankan container
 ```
 docker run helloworld:v1
 ```
