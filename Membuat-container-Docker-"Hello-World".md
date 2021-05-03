@@ -26,7 +26,7 @@ CMD python hello.py
 
 Langkah 4: Buat image
 ```
-docker build -t helloworld:v1
+docker build -t helloworld:v1 .
 ```
 
 Langkah 5: Jalankan container
