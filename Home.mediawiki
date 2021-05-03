@@ -1,3 +1,4 @@
 Daftar wiki:
 
+[[Instalasi Docker]]
 [[Instalasi Hadoop 3.3.0]]
