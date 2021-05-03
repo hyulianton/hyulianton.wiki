@@ -20,10 +20,8 @@ Isi file Dockerfile:
 
 ```Dockerfile
 FROM python:3.7-slim
-COPY requirements.txt ./requirements.txt
-RUN pip install -r requirements.txt
 COPY hello.py ./hello.py
-ENTRYPOINT ["python", "hello.py"]
+CMD python hello.py
 ```
 
 Langkah 4: Buat image
