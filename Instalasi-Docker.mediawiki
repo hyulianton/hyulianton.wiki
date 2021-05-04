@@ -16,15 +16,12 @@ Instalasi Docker di Ubuntu 20.04.
 == Langkah 4: Install Docker  dan containerd ==
  sudo apt install docker-ce docker-ce-cli containerd.io
 
-== Langkah 5: Membuat grup docker ==
- sudo groupadd docker
-
-== Langkah 6: Tambahkan user ke grup docker dan aktivasi grup baru ==
+== Langkah 5: Tambahkan user ke grup docker dan aktivasi grup baru ==
  sudo usermod -aG docker $USER
 
  newgrp docker
 
-== Langkah 7: Verifikasi dengan menjalankan image hello-world ==
+== Langkah 6: Verifikasi dengan menjalankan image hello-world ==
  docker run hello-world
 
 Selesai!!!
