@@ -1,0 +1,21 @@
+Cara menaruh image di Docker Hub.
+
+== Langkah 1: Login atau daftar akun di Docker Hub ==
+Login di Docker Hub jikasudah mempunyai akun atau daftar dulu jika belum. Buka halaman web https://hub.docker.com/signup untuk mendaftar di Docker Hub. Setelah memverifikasi email maka Docker Hub siap digunakan untuk menyimpan image kita.
+
+== Langkah 2: Buat repository baru ==
+Klik Repositories - Create Repository. Ketikan nama repositori (misalnya 'myapp') di bagian Name. Tambahkan deskripsi jika perlu. Kemudian klik Create.
+
+== Langkah 3: Buat tag image ==
+Masuk ke Terminal. Tag image yang akan ditaruh ke Docker Hub dengan nama repositori yang baru dibuat. Formatnya adalah 'DockerHubID/NamaRepositori:tag'. Misalnya nama image lokal adalah 'myapp:v1', Docker Hub ID adalah 'heribertus', dan nama repositori baru adalah 'myapp', maka perintahnya adalah:
+ docker tag myapp:v1 heribertus/myapp:v1
+
+== Langkah 4: Login ke Docker Hub di Terminal ==
+Perintahnya adalah:
+ docker login --username=heribertus
+
+== Langkah 5: Push image ==
+Perintahnya adalah:
+ docker push heribertus/myapp:v1
+
+Selesai!!!
