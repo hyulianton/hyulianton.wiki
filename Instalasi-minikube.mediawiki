@@ -25,3 +25,6 @@ Atau menggunakan kubectl untuk memforward port
  minikube kubectl -- port-forward service/hello-minikube 7080:8080
 
 Sekarang aplikasi bisa diakses melalui http://localhost:7080/
+
+[[Category:Kubernetes]]
+[[Category:Cloud Computing]]
