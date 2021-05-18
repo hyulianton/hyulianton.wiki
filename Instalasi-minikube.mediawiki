@@ -1,4 +1,6 @@
 Instalasi minikube pada Ubuntu 20.04. Syarat: sudah terinstalasi docker (baca [[Instalasi docker]])
+
+Video: https://youtu.be/sgilW1nh0DM
 == Langkah 1: Download dan install minikube ==
  curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube_latest_amd64.deb
  sudo dpkg -i minikube_latest_amd64.deb
