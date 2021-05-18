@@ -6,4 +6,22 @@ Instalasi minikube pada Ubuntu 20.04. Syarat: sudah terinstalasi docker (baca [[
 == Langkah 2: Start minikube ==
  minikube start
 
-== Langkah 3: to be continued ==
+== Langkah 3: Mengakses cluster ==
+ minikube kubectl -- get po -A
+ minikube dashboard
+
+== Langkah 4: Deploy aplikasi ==
+Membuat contoh deployment dan mengekspos pada port 8080
+ kubectl create deployment hello-minikube --image=k8s.gcr.io/echoserver:1.4
+ kubectl expose deployment hello-minikube --type=NodePort --port=8080
+
+Menjalankan aplikasi
+ kubectl get services hello-minikube
+
+Mengakses service melalui web browser
+ minikube service hello-minikube
+
+Atau menggunakan kubectl untuk memforward port
+ kubectl port-forward service/hello-minikube 7080:8080
+
+Sekarang aplikasi bisa diakses melalui http://localhost:7080/
