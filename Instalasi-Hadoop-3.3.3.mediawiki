@@ -1,12 +1,12 @@
-Cara instalasi Hadoop 3.3.4 pada Ubuntu 22.04. Lihat juga [https://www.youtube.com/watch?v=auompUG2S4w video instalasi].
+Cara instalasi Hadoop 3.3.3 pada Ubuntu 22.04. Lihat juga [https://www.youtube.com/watch?v=auompUG2S4w video instalasi].
 
 == Langkah 1: Instalasi java ==
 
- $ sudo apt install openjdk-8-jdk
+ $ sudo apt install openjdk-11-jdk
 
 Tes instalasi dengan cara
 
- $ java -version; javac -version
+ $ java -version
 
 == Langkah 2: Instalasi server ssh ==
 
@@ -14,22 +14,13 @@ Tes instalasi dengan cara
 
 == Langkah 3: Membuat user hadoop ==
 
- $ sudo useradd hdoop
-
-Mengubah password hdoop
-
- $ sudo passwd hdoop
-
-Isikan password sesuka anda, kemudian buat home direktori
-
- $ sudo mkdir /home/hdoop
- $ chown hdoop /home/hdoop
+ $ sudo adduser hadoop
 
 == Langkah 4: Membuat kunci passwordless ssh ==
 
-Pertama pindah user dahulu ke hdoop
+Pertama pindah user dahulu ke hadoop
 
- $ su - hdoop
+ $ su - hadoop
 
 Kemudian membuat pasangan kunci privat dan publik
 
@@ -44,21 +35,23 @@ Kemudian kita uji konek ssh tanpa password
 
  $ ssh localhost
 
+Jika muncul pertanyaan '''"Are you sure you want to continue connecting (yes/no/[fingerprint])?"''' jawab dengan "yes".
+
 == Langkah 5: Instalasi Hadoop ==
 
-Perintah-perintah berikut dijalankan dengan menggunakan user hdoop.
+Perintah-perintah berikut dijalankan dengan menggunakan user hadoop.
 
-Pertama kita download Hadoop versi 3.3.0
+Pertama kita download Hadoop versi 3.3.3
 
- $ wget https://downloads.apache.org/hadoop/common/hadoop-3.3.0/hadoop-3.3.0.tar.gz
+ $ wget https://downloads.apache.org/hadoop/common/hadoop-3.3.3/hadoop-3.3.3.tar.gz
 
 Kemudian kita ekstrak
 
- $ tar -xvzf hadoop-3.3.0.tar.gz
+ $ tar -xvzf hadoop-3.3.3.tar.gz
 
 Berikutnya kita ubah nama direktori hasil ekstrak menjadi hadoop
 
- $ mv hadoop-3.3.0 hadoop
+ $ mv hadoop-3.3.3 hadoop
 
 Kemudian kita perlu mengubah variabel environment java pada sistem dengan mengedit file '''.bashrc'''
 
@@ -66,7 +59,7 @@ Kemudian kita perlu mengubah variabel environment java pada sistem dengan menged
 
 Tambahkan baris berikut:
 <pre>
-export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64/
+export JAVA_HOME=/usr/lib/jvm/java-1.11.0-openjdk-amd64/
 export HADOOP_HOME=/home/hdoop/hadoop
 export HADOOP_INSTALL=$HADOOP_HOME
 export HADOOP_MAPRED_HOME=$HADOOP_HOME
@@ -88,13 +81,13 @@ Berikutnya buka file environment hadoop
 
 Cari dan update variabel JAVA_HOME dan sesuaikan dengan instalasi Java sebelumnya
 
- export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-amd64/
+ export JAVA_HOME=/usr/lib/jvm/java-1.11.0-openjdk-amd64/
 
 Simpan dan tutup file tersebut.
 
 == Langkah 6: Mengkonfigurasi Hadoop ==
 
-Pertama kita buat direktori namenode dan datanode di dalam direktori home hdoop.
+Pertama kita buat direktori namenode dan datanode di dalam direktori home hadoop.
 Kita jalankan kedua perintah berikut:
 
  $ mkdir -p ~/hadoopdata/hdfs/namenode 
@@ -102,7 +95,7 @@ Kita jalankan kedua perintah berikut:
 
 Berikutnya edit file '''core-site.xml''' dan sesuaikan nama hostname sistem.
 
- $ nano $HADOOP_HOME/etc/hadoop/core-site.xml
+ $ heri-ubunr
 
 Ubah nama berikut sesuai hostname sistem
 
@@ -131,12 +124,12 @@ Ubah direktori namenode dan datanode seperti berikut ini
  
         <property>
                 <name>dfs.name.dir</name>
-                <value>file:///home/hdoop/hadoopdata/hdfs/namenode</value>
+                <value>file:///home/hadoop/hadoopdata/hdfs/namenode</value>
         </property>
  
         <property>
                 <name>dfs.data.dir</name>
-                <value>file:///home/hdoop/hadoopdata/hdfs/datanode</value>
+                <value>file:///home/hadoop/hadoopdata/hdfs/datanode</value>
         </property>
 </configuration>
 </pre>
@@ -218,11 +211,11 @@ Pergi ke antarmuka web Namenode, klik pada Utilities => Browse the file system. 
 
 == Langkah 10: Menghentikan Cluster Hadoop ==
 
-Untuk menghentikan service Namenode gunakan perintah berikut sebagai user hdoop:
+Untuk menghentikan service Namenode gunakan perintah berikut sebagai user hadoop:
 
  $ stop-dfs.sh
 
-Untuk menghentikan service Resource Manager gunakan perintah berikut sebagai user hdoop:
+Untuk menghentikan service Resource Manager gunakan perintah berikut sebagai user hadoop:
 
  $ stop-yarn.sh
 
