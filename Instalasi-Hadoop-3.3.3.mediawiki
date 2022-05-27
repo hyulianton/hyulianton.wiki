@@ -60,7 +60,7 @@ Kemudian kita perlu mengubah variabel environment java pada sistem dengan menged
 Tambahkan baris berikut:
 <pre>
 export JAVA_HOME=/usr/lib/jvm/java-1.11.0-openjdk-amd64/
-export HADOOP_HOME=/home/hdoop/hadoop
+export HADOOP_HOME=/home/hadoop/hadoop
 export HADOOP_INSTALL=$HADOOP_HOME
 export HADOOP_MAPRED_HOME=$HADOOP_HOME
 export HADOOP_COMMON_HOME=$HADOOP_HOME
