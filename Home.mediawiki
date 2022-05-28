@@ -3,5 +3,5 @@ Daftar wiki:
 * [[Instalasi Docker]]
 * [[Membuat container Docker "Hello World"]]
 * [[Menaruh (push) image di Docker Hub]]
-* [[Instalasi Hadoop 3.3.0]]
+* [[Instalasi Hadoop 3.3.3]]
 * [[Instalasi minikube]]
