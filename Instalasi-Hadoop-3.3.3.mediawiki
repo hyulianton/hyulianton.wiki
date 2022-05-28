@@ -95,7 +95,7 @@ Kita jalankan kedua perintah berikut:
 
 Berikutnya edit file '''core-site.xml''' dan sesuaikan nama hostname sistem.
 
- $ heri-ubunr
+ $ nano $HADOOP_HOME/etc/hadoop/core-site.xml
 
 Ubah nama berikut sesuai hostname sistem
 
