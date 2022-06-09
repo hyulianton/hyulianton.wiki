@@ -1,4 +1,4 @@
-Instalasi Docker di Ubuntu 20.04. Lihat juga videonya di https://youtu.be/SwDbZ_osTBU
+Instalasi Docker di Ubuntu 22.04. Lihat juga videonya di https://youtu.be/2hGHUqmIzEw
 
 == Langkah 1: Install paket agar bisa menggunakan https pada repositori ==
  sudo apt install apt-transport-https curl 
