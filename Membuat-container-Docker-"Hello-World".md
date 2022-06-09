@@ -1,4 +1,4 @@
-Membuat container Docker sederhana yang menjalankan python script sederhana. Video bisa dilihat di https://youtu.be/vnOVRl6gAcs
+Membuat container Docker sederhana yang menjalankan python script sederhana. Video bisa dilihat di https://youtu.be/mRQKARnHbqw
 
 # Daftar Isi
 - [Langkah 1: Buat direktori myapp dan pindah ke direktori baru](#langkah-1-buat-direktori-myapp-dan-pindah-ke-direktori-baru)
